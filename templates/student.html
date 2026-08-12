@@ -1,0 +1,34 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/student.css') }}">
+    <title>Attendance System</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/student.css') }}">
+</head>
+<body>
+    <div class="card">
+        <h2 style="color: #bb86fc;">Verify Presence</h2>
+        <p>Enter your details and the PIN shown by the teacher.</p>
+        <input type="text" id="studentId" placeholder="Student ID (e.g., 101)">
+        <input type="text" id="pin" placeholder="4-digit PIN" maxlength="4">
+        <button onclick="submitAttendance()">Mark Present</button>
+        <div id="message" class="message"></div>
+
+        <div id="receipt" class="receipt-box">
+            <h3 style="color: #03dac6; margin-top:0;">Attendance Confirmed</h3>
+            <p id="recName"></p>
+            <p id="recSubject"></p>
+            <p id="recTime"></p>
+            <p>Your Digital Receipt:</p>
+            <div id="recId" class="receipt-id"></div>
+            <p style="font-size: 12px; color: #888;">Take a screenshot as proof.</p>
+        </div>
+    </div>
+    
+    <script src="{{ url_for('static', filename='js/student.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/student.js') }}"></script>
+</body>
+</html>

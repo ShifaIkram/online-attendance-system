@@ -1,0 +1,86 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/teacher.css') }}">
+    <title>Teacher Dashboard</title>
+    <!-- NO MORE META REFRESH! Using JavaScript to update silently -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/teacher.css') }}">
+</head>
+<body>
+    {% if not session_active %}
+    <div class="card" style="max-width: 500px; margin: auto; text-align: center;">
+        <h2>Start New Session</h2>
+        <form action="/teacher/start" method="POST">
+            <select name="subject" required>
+                <option value="" disabled selected>Select Subject</option>
+                <option value="Mathematics">Mathematics</option>
+                <option value="Physics">Physics</option>
+                <option value="Computer Science">Computer Science</option>
+                <option value="English">English</option>
+            </select>
+            <input type="number" name="duration" placeholder="Duration in seconds (e.g., 120)" value="120" required>
+            <button class="btn btn-export" type="submit" style="width:100%; font-size:18px; padding:15px;">Start Session</button>
+        </form>
+    </div>
+    {% else %}
+    <div class="header">
+        <div>
+            <h2>Subject: {{ subject }}</h2>
+            <p>Session ID: {{ session_id }} | Time Left: <span id="countdown">Calculating...</span></p>
+        </div>
+        <div class="pin-box">PIN: <span id="live-pin">{{ pin }}</span></div>
+    </div>
+
+    <div class="grid">
+        <div class="card">
+            <h3>Student Status (Updates Automatically)</h3>
+            <table>
+                <thead>
+                    <tr><th>ID</th><th>Name</th><th>Status</th><th>Time</th><th>Receipt</th></tr>
+                </thead>
+                <tbody id="student-table-body">
+                    {% for id, name in all_students.items() %}
+                    <tr id="row-{{ id }}">
+                        <td>{{ id }}</td>
+                        <td>{{ name }}</td>
+                        <td class="absent">ABSENT</td>
+                        <td>-</td>
+                        <td>-</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <div>
+            <div class="card">
+                <h3>Controls</h3>
+                <a href="/teacher/end" class="btn btn-end" style="width:100%;">End Session and Lock</a>
+                <a href="/teacher/export" class="btn btn-export" style="width:100%; margin-top:15px;">Export to Excel</a>
+                <a href="/history" class="btn btn-history" style="width:100%; margin-top:15px;">View History</a>
+            </div>
+
+            <div class="card" style="margin-top: 20px;">
+                <h3>Manual Override</h3>
+                <form action="/teacher/manual" method="POST">
+                    <input type="text" name="student_id" placeholder="Enter Student ID (e.g., 101)" required>
+                    <button class="btn btn-manual" type="submit" style="width:100%;">Force Mark Present</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    
+    {% endif %}
+    <script src="{{ url_for('static', filename='js/teacher.js') }}"></script>
+    <script>
+        window.ATTENDANCE_CONFIG = {
+            startTime: {{ start_time }},
+            duration: {{ duration }}
+        };
+    </script>
+    <script src="{{ url_for('static', filename='js/teacher.js') }}"></script>
+</body>
+</html>
